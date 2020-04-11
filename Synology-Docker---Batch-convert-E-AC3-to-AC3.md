@@ -3,4 +3,4 @@ In order to do hardware accelerated batch conversions you can create the followi
 
    #!/bin/sh
 
-   for f in \*.mkv; do docker run --rm --device /dev/dri:/dev/dri -v $(pwd):/mnt jrottenberg/ffmpeg:vaapi -y -i "$f" -map 0 -c:v copy -c:a ac3 -b:a 640k -c:s copy "${f%.\*}-ac3.mkv"; done
+   for f in \*.mkv; do   docker run --rm --device /dev/dri:/dev/dri -v "$(pwd):$(pwd)" -w "$(pwd)" jrottenberg/ffmpeg:vaapi -y -i "$f" -map 0 -c:v copy -c:a ac3 -b:a 640k -c:s copy "${f%.*}-ac; done
